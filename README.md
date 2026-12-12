@@ -2,6 +2,10 @@
 
 Manage, audit, and test all your **Model Context Protocol (MCP)** servers across **VS Code, Cursor, Claude Desktop, Claude Code, Windsurf, and Antigravity** from a single Activity Bar workbench.
 
+* **Install Free (VS Code Marketplace):** https://marketplace.visualstudio.com/items?itemName=autonomous-antig.mcp-workbench
+* **Product Page & Docs:** https://j-l-oe.github.io/mcp-workbench/
+* **Upgrade to Pro ($15 One-Time via Polar.sh):** https://buy.polar.sh/polar_cl_3yhcfjhAhX2Hg0LcC8KaGfR6Gu73ft3iwHOU34Hljfp
+
 ## Free Features (Forever Free)
 
 * **Multi-IDE Auto-Discovery:** Automatically scans workspace (`.vscode/mcp.json`, `.mcp.json`, `.cursor/mcp.json`) and global IDE config files (`Claude Desktop`, `Claude Code`, `Cursor`, `Windsurf`, `VS Code`, `Antigravity`).
