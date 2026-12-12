@@ -1,0 +1,176 @@
+{
+  "name": "mcp-workbench",
+  "displayName": "MCP Workbench — Multi-IDE Config Manager, Secret Guard & Tool Tester",
+  "description": "Auto-discover MCP server configs across VS Code, Cursor, Claude, Windsurf & Antigravity, audit hardcoded secrets, run live JSON-RPC handshakes, and test tools in a unified workbench.",
+  "version": "0.1.0",
+  "publisher": "autonomous-antig",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/J-L-OE/mcp-workbench"
+  },
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Testing",
+    "Debuggers"
+  ],
+  "keywords": [
+    "mcp",
+    "model context protocol",
+    "ai",
+    "claude",
+    "cursor",
+    "security",
+    "secrets",
+    "inspector"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "mcpWorkbench",
+          "title": "MCP Workbench",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "mcpWorkbench": [
+        {
+          "id": "mcpWorkbench.servers",
+          "name": "Discovered MCP Servers",
+          "contextualTitle": "MCP Workbench"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "mcpWorkbench.refresh",
+        "title": "Refresh MCP Servers",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "mcpWorkbench.openConfigFile",
+        "title": "Open Config File",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "mcpWorkbench.testServer",
+        "title": "Test MCP Connection (Handshake + Tools)",
+        "icon": "$(play)"
+      },
+      {
+        "command": "mcpWorkbench.runSecurityAudit",
+        "title": "Run Security & Secret Audit",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "mcpWorkbench.openPlayground",
+        "title": "Open Tool Playground (Pro)",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "mcpWorkbench.syncServerToIde",
+        "title": "Sync Server to Another IDE (Pro)",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "mcpWorkbench.extractSecretsToEnv",
+        "title": "Extract Hardcoded Secrets to .env (Pro)",
+        "icon": "$(lock)"
+      },
+      {
+        "command": "mcpWorkbench.activateLicense",
+        "title": "Activate / Manage Pro License",
+        "icon": "$(key)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "mcpWorkbench.refresh",
+          "when": "view == mcpWorkbench.servers",
+          "group": "navigation"
+        },
+        {
+          "command": "mcpWorkbench.runSecurityAudit",
+          "when": "view == mcpWorkbench.servers",
+          "group": "navigation"
+        },
+        {
+          "command": "mcpWorkbench.activateLicense",
+          "when": "view == mcpWorkbench.servers",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "mcpWorkbench.testServer",
+          "when": "view == mcpWorkbench.servers && viewItem == mcpServer",
+          "group": "inline"
+        },
+        {
+          "command": "mcpWorkbench.openPlayground",
+          "when": "view == mcpWorkbench.servers && viewItem == mcpServer",
+          "group": "1_pro@1"
+        },
+        {
+          "command": "mcpWorkbench.syncServerToIde",
+          "when": "view == mcpWorkbench.servers && viewItem == mcpServer",
+          "group": "1_pro@2"
+        },
+        {
+          "command": "mcpWorkbench.extractSecretsToEnv",
+          "when": "view == mcpWorkbench.servers && viewItem == mcpServer",
+          "group": "1_pro@3"
+        },
+        {
+          "command": "mcpWorkbench.openConfigFile",
+          "when": "view == mcpWorkbench.servers && (viewItem == mcpSource || viewItem == mcpServer)",
+          "group": "2_file@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "MCP Workbench",
+      "properties": {
+        "mcpWorkbench.polarOrganizationId": {
+          "type": "string",
+          "default": "30873ab8-31ea-4d51-8037-7ff2f653aaa3",
+          "description": "Polar.sh Organization UUID used for client-side Pro license key validation."
+        },
+        "mcpWorkbench.proCheckoutUrl": {
+          "type": "string",
+          "default": "https://buy.polar.sh/polar_cl_3yhcfjhAhX2Hg0LcC8KaGfR6Gu73ft3iwHOU34Hljfp",
+          "description": "Polar.sh Checkout URL for upgrading to MCP Workbench Pro ($15 one-time license)."
+        },
+        "mcpWorkbench.probeTimeoutMs": {
+          "type": "number",
+          "default": 8000,
+          "minimum": 2000,
+          "maximum": 30000,
+          "description": "Timeout in milliseconds when probing stdio or HTTP MCP servers."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node esbuild.mjs",
+    "test": "node test/run-tests.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0"
+  }
+}
